@@ -3,278 +3,219 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pramod Electronics | QR Gift</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pramod Electronics | Stock & Billing</title>
 <style>
-:root{--blue:#0757d6;--navy:#06265d;--gold:#ffbf24}
+:root{--blue:#0756b5;--navy:#062d68;--gold:#ffcf22;--green:#11843b;--red:#c62828;--bg:#edf2f8}
 *{box-sizing:border-box}
-body{margin:0;background:#eef3fb;color:#17233c;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#06265d,#0757d6);color:white;padding:18px;text-align:center}
-.logo{display:inline-block;background:#00a9ff;padding:10px 15px;border-radius:12px;font-size:24px;font-weight:bold}
-header h1{font-size:22px;margin:9px 0 4px}
-header p{font-size:12px;margin:0}
-nav{display:flex;gap:7px;padding:12px;background:white;overflow:auto}
-button{border:0;border-radius:9px;padding:12px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
-nav button{white-space:nowrap}
-.secondary{background:#e4edff;color:#0644a4}
-.gold{background:var(--gold);color:#17233c}
-main{max-width:750px;margin:18px auto;padding:0 12px}
-.panel{background:white;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 4px 15px #0a2d6010}
-.hero{background:linear-gradient(140deg,#06265d,#0a51c7);color:white;text-align:center;padding:25px 12px;border-radius:14px}
-.hero h2{font-size:30px;color:var(--gold)}
-input,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #cbd6e8;border-radius:9px;font-size:15px}
-label{font-weight:bold;font-size:14px}
-.action{width:100%;margin-top:9px}
-video{width:100%;max-height:380px;background:#000;border-radius:12px;margin-top:12px}
+body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:#152238}
+header{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:clamp(20px,3vw,29px);font-weight:800}
+.brand small{display:block;font-size:14px;color:var(--gold);margin-top:4px}
+header select,header button{width:auto;background:white;color:#123}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:90vh}
+nav{background:var(--navy);padding:12px}
+nav button{width:100%;text-align:left;background:transparent;color:#fff;border:0;margin:3px 0;padding:13px;border-radius:8px}
+nav button.active,nav button:hover{background:var(--gold);color:#08224c}
+main{padding:18px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.metric,.panel{background:white;border:1px solid #cbd6e5;border-radius:12px;box-shadow:0 2px 5px #0001}
+.metric{padding:17px}
+.metric span{display:block;color:#596579;font-size:14px}
+.metric strong{display:block;font-size:clamp(19px,2.4vw,28px);margin-top:8px}
+.panel{margin-bottom:18px;overflow:hidden}
+.panel h2{margin:0;background:var(--blue);color:white;padding:14px 17px;font-size:20px}
+.grid{padding:15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:end}
+label{font-weight:bold;font-size:14px;display:block;margin-bottom:6px}
+input,select{width:100%;padding:11px;border:1px solid #b8c6d9;border-radius:7px;font-size:15px;background:#fff}
+button{border:0;border-radius:7px;padding:11px 14px;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.94)}
+.green{background:var(--green)}.red{background:var(--red)}.gold{background:var(--gold);color:#152238}.gray{background:#586579}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:14px}
+.toolbar input{flex:1;min-width:180px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1050px}
+th{background:#073b88;color:white}
+td,th{padding:9px;border:1px solid #d2dce9;text-align:center}
+tbody tr:nth-child(even){background:#f5f8fc}
+.thumb{width:66px;height:66px;object-fit:contain;background:#fff;border:1px solid #d5dfeb;border-radius:7px}
+.status{padding:5px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.ok{background:#d5f5df;color:#08752c}.low{background:#fff0b8;color:#805d00}.out{background:#ffd8dc;color:#9d101b}
+.actions{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.actions button{padding:7px;font-size:12px}
+.note{font-size:13px;color:#65748a;padding:0 15px 15px}
 .hidden{display:none!important}
-.note{font-size:13px;color:#64748b;line-height:1.6}
-#qr{text-align:center;margin:15px auto}
-#qr img{max-width:100%;margin:auto}
-.code{font-size:27px;font-weight:bold;color:var(--blue);background:#f1f6ff;padding:17px;border:2px dashed #75a2ff;border-radius:10px;text-align:center;overflow-wrap:anywhere}
-.gift{font-size:65px;text-align:center}
-.message{background:linear-gradient(120deg,#05265f,#0757d6);color:white;text-align:center;padding:22px;border-radius:14px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.item{background:#edf3ff;padding:15px 5px;border-radius:12px;text-align:center;font-weight:bold}
-.item span{display:block;font-size:35px;margin-bottom:6px}
-footer{text-align:center;color:#64748b;padding:20px;font-size:12px}
+.bill{padding:18px}
+.bill table{min-width:0}
+.billhead{text-align:center;border-bottom:2px solid #222;padding-bottom:12px}
+.billtotal{text-align:right;font-size:20px;font-weight:bold;margin:15px}
+.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bottom .metric{background:#082f70;color:#fff}
+.bottom .metric span{color:#dbe8ff}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;gap:5px}nav button{white-space:nowrap;width:auto}.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){main{padding:9px}.grid{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+@media print{header,nav,.cards,#productForm,.toolbar,.bottom,.note,.actions,.panel:not(#billPanel){display:none!important}body,main,.panel{background:white;padding:0;margin:0;border:0;box-shadow:none}#billPanel{display:block!important}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">PE</div>
-<h1>PRAMOD ELECTRONICS</h1>
-<p>TRUSTED QUALITY • HONEST SERVICE • SINCE 1980</p>
-<p>Chandrapur • Indira Nagar • Mul Road</p>
+<div class="brand">🛒 Pramod Electronics<small id="subtitle">Stock Management • स्टॉक • साठा</small></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<label style="color:white;margin:0">🌐 <span id="languageLabel">Language</span></label>
+<select id="lang" onchange="setLang(this.value)">
+<option value="hi">हिंदी</option><option value="en">English</option><option value="mr">मराठी</option>
+</select>
+<span id="userStatus">Guest</span>
+<button class="gold" onclick="loginOwner()" id="loginBtn">Owner Login</button>
+<button class="gray hidden" id="logoutBtn" onclick="logout()">Logout</button>
+</div>
 </header>
-
-<nav id="navigation">
-<button onclick="showPage('customer')">🎁 Customer</button>
-<button class="secondary" onclick="showPage('owner')">🔐 Owner</button>
-<button class="secondary" onclick="showPage('qrpage')">📱 QR Generator</button>
+<div class="layout">
+<nav>
+<button class="active" onclick="scrollToId('dashboard',this)" data-t="dash">🏠 Dashboard</button>
+<button onclick="scrollToId('productForm',this)" data-t="add">➕ Add Product</button>
+<button onclick="scrollToId('stockTable',this)" data-t="stock">📦 Stock List</button>
+<button onclick="scrollToId('billPanel',this)" data-t="bills">🧾 Sales / Purchase Bills</button>
+<button onclick="lowOnly()" data-t="low">⚠️ Low Stock</button>
+<button onclick="backup()" data-t="backup">💾 Backup</button>
+<button onclick="restore()" data-t="restore">📥 Restore</button>
 </nav>
-
 <main>
-
-<!-- CUSTOMER PAGE -->
-<section id="customer">
-<div class="hero">
-<div style="font-size:42px">🪔 🎁 🪔</div>
-<h2>DIWALI GIFT OFFER</h2>
-<p>आपके लिए खास वीडियो और खास उपहार!</p>
+<div id="dashboard" class="cards">
+<div class="metric"><span data-t="totalProducts">Total Products</span><strong id="count">0</strong></div>
+<div class="metric"><span data-t="units">Available Units</span><strong id="pieces">0</strong></div>
+<div class="metric"><span data-t="stockValue">Stock Value</span><strong id="stockValue">Hidden</strong></div>
+<div class="metric"><span data-t="lowItems">Low Stock Items</span><strong id="lowCount" style="color:#c62828">0</strong></div>
 </div>
-
-<div class="panel" id="videoPage">
-<h2 style="text-align:center">🎬 आपका खास वीडियो</h2>
-<video id="offerVideo" controls playsinline></video>
-<p class="note" id="videoStatus">वीडियो लिंक का इंतजार है।</p>
-<p class="note">वीडियो पूरा देखने के बाद आपका Gift Code खुलेगा।</p>
-<button class="action gold" onclick="showGift()">🎁 टेस्ट Gift Code देखें</button>
-</div>
-
-<div class="panel hidden" id="giftPage">
-<div class="gift">🎁</div>
-<h2 style="text-align:center">बधाई हो!</h2>
-<div class="message">
-Pramod Electronics की तरफ से आपके लिए खास उपहार!<br>
-दुकान पर आइए और अपना Gift Code दिखाइए।
-</div>
-<div style="margin-top:18px">
-<p style="text-align:center">आपका Gift Code</p>
-<div class="code" id="giftCode">बन रहा है...</div>
-<button class="action" onclick="copyCode()">कोड कॉपी करें</button>
-</div>
-<h3 style="text-align:center">हमारे यहाँ उपलब्ध सामान</h3>
+<section class="panel" id="productForm">
+<h2 data-t="productForm">➕ Add / Update Product</h2>
 <div class="grid">
-<div class="item"><span>🛏️</span>बेड / पलंग</div>
-<div class="item"><span>🛋️</span>सोफा सेट</div>
-<div class="item"><span>🚪</span>अलमारी</div>
-<div class="item"><span>🪑</span>डाइनिंग सेट</div>
-<div class="item"><span>📺</span>LED टीवी</div>
-<div class="item"><span>🧊</span>फ्रिज</div>
-<div class="item"><span>🧺</span>वॉशिंग मशीन</div>
-<div class="item"><span>❄️</span>कूलर और AC</div>
+<div><label data-t="name">Product Name *</label><input id="pname" placeholder="Fridge / LED TV"></div>
+<div><label data-t="category">Category *</label><input id="pcat" placeholder="Fridge, LED, Electronics"></div>
+<div><label>Model Number</label><input id="pmodel" placeholder="Model No."></div>
+<div><label>Serial Number</label><input id="pserial" placeholder="Serial No."></div>
+<div><label data-t="qty">Quantity *</label><input id="pqty" type="number" min="0"></div>
+<div><label data-t="buy">Purchase Price ₹ (Owner only)</label><input id="pbuy" type="number" min="0"></div>
+<div><label data-t="sell">Selling Price ₹</label><input id="psell" type="number" min="0"></div>
+<div><label data-t="photo">Product Photo</label><input id="photo" type="file" accept="image/*"></div>
 </div>
-<div class="message" style="margin-top:18px">
-PRAMOD ELECTRONICS<br>
-Chandrapur • Indira Nagar • Mul Road
+<div class="toolbar">
+<button class="green" onclick="saveProduct()" data-t="save">💾 Save Product</button>
+<button class="gold" onclick="clearForm()" data-t="clear">Clear Form</button>
+<span id="editMsg"></span>
 </div>
-</div>
+<p class="note" data-t="formNote">Owner can view purchase price and gain. Staff can manage stock and make customer sales bills.</p>
 </section>
-
-<!-- OWNER PAGE -->
-<section id="owner" class="hidden">
-<div class="panel">
-<h2>🔐 Owner Dashboard</h2>
-<p class="note">यह डेमो Owner पेज है। इसमें अभी सुरक्षित Owner Login नहीं है।</p>
-
-<label>Offer Heading</label>
-<input id="offerTitle" value="DIWALI GIFT OFFER">
-
-<label>Offer Message</label>
-<textarea id="offerMessage">Pramod Electronics की ओर से आपके लिए खास उपहार!</textarea>
-
-<label>मोबाइल Gallery से वीडियो चुनें (सिर्फ Preview)</label>
-<input type="file" id="videoFile" accept="video/*">
-<video id="previewVideo" class="hidden" controls playsinline></video>
-
-<label>ऑनलाइन वीडियो का Public URL</label>
-<input id="videoURL" placeholder="https://example.com/video.mp4">
-
-<p class="note">ध्यान दें: QR से दूसरे मोबाइल में वीडियो चलाने के लिए वीडियो का सार्वजनिक HTTPS लिंक जरूरी है। ऊपर चुनी गई Gallery फाइल सिर्फ Preview होगी।</p>
-
-<button class="action" onclick="saveOffer()">सेटिंग सेव करें</button>
+<section class="panel" id="stockTable">
+<h2 data-t="stockTitle">📦 Product Stock List</h2>
+<div class="toolbar">
+<input id="search" oninput="render()" placeholder="Search name, category, model, serial or ID">
+<button onclick="showAll()" data-t="all">Show All</button>
+<button class="green" onclick="exportCSV()" data-t="excel">⬇ Excel / CSV</button>
+<button onclick="window.print()" data-t="print">Print</button>
 </div>
-
-<div class="panel">
-<h3>📱 QR Code बनाइए</h3>
-<p class="note">पहले ऑनलाइन वीडियो का लिंक डालें, फिर QR बनाएँ।</p>
-<button class="action gold" onclick="generateQR()">Generate Customer QR</button>
-<div id="qr"></div>
-<button class="action secondary" onclick="downloadQR()">QR Download करें</button>
-</div>
+<div class="tablewrap">
+<table><thead><tr><th>Photo</th><th>ID</th><th>Product</th><th>Category</th><th>Model</th><th>Serial</th><th>Qty</th><th class="ownerCol">Purchase ₹</th><th>Sale ₹</th><th class="ownerCol">Gain / Unit</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note" data-t="backupNote">Browser storage only: export a backup regularly. Multi-device use requires a secure server/database.</p>
 </section>
-
-<!-- QR PAGE -->
-<section id="qrpage" class="hidden">
-<div class="panel">
-<h2>📱 Customer QR Generator</h2>
-<label>Public Video URL</label>
-<input id="qrVideoURL" placeholder="https://example.com/video.mp4">
-<button class="action" onclick="generateQRFromField()">QR Generate करें</button>
-<div id="qr2"></div>
+<section class="panel" id="billPanel">
+<h2 data-t="billTitle">🧾 Bills</h2>
+<div class="toolbar">
+<button class="gold" onclick="purchasingBill()" data-t="purchaseBill">🔐 My Purchasing Bill (Owner Password)</button>
+<button class="green" onclick="salesBill()" data-t="salesBill">Customer Sales Bill (No Password)</button>
 </div>
+<div id="billOutput" class="bill"></div>
 </section>
-
+<div class="bottom">
+<div class="metric"><span data-t="salesToday">Sales Recorded</span><strong id="sales">₹0</strong></div>
+<div class="metric"><span data-t="profit">Sales Gain (Owner)</span><strong id="profit">Hidden</strong></div>
+<div class="metric"><span data-t="stockValue">Stock Value</span><strong id="stockValue2">Hidden</strong></div>
+</div>
 </main>
-<footer>Pramod Electronics • Special Gift Offer</footer>
-
+</div>
+<input type="file" id="restoreFile" accept=".json" class="hidden">
 <script>
-const BASE_URL=location.origin+location.pathname;
-let currentCode="";
-let qrInstance=null;
-let previewObjectURL="";
-
-function showPage(page){
-["customer","owner","qrpage"].forEach(id=>{
-document.getElementById(id).classList.toggle("hidden",id!==page);
-});
+const T={
+hi:{
+dash:"🏠 डैशबोर्ड",add:"➕ प्रोडक्ट जोड़ें",stock:"📦 स्टॉक लिस्ट",bills:"🧾 बिक्री / खरीद बिल",low:"⚠️ कम स्टॉक",backup:"💾 बैकअप",restore:"📥 बैकअप वापस लाएं",totalProducts:"कुल प्रोडक्ट",units:"उपलब्ध पीस",stockValue:"कुल स्टॉक मूल्य",lowItems:"कम स्टॉक वाले",productForm:"➕ प्रोडक्ट जोड़ें / अपडेट करें",name:"प्रोडक्ट नाम *",category:"कैटेगरी *",qty:"मात्रा *",buy:"खरीद मूल्य ₹ (केवल मालिक)",sell:"बिक्री मूल्य ₹",photo:"प्रोडक्ट फोटो",save:"💾 सेव करें",clear:"फॉर्म साफ करें",formNote:"मालिक खरीद मूल्य और लाभ देख सकता है। स्टाफ स्टॉक संभालकर ग्राहक बिल बना सकता है।",stockTitle:"📦 प्रोडक्ट स्टॉक लिस्ट",all:"सभी दिखाएं",excel:"⬇ Excel / CSV",print:"प्रिंट",backupNote:"डेटा इसी ब्राउज़र में सेव है। नियमित बैकअप डाउनलोड करें।",billTitle:"🧾 बिल",purchaseBill:"🔐 मेरा खरीद बिल (Owner Password)",salesBill:"ग्राहक बिक्री बिल (बिना पासवर्ड)",salesToday:"दर्ज बिक्री",profit:"बिक्री लाभ (मालिक)",guest:"Guest",owner:"Owner",staff:"Staff",login:"Owner Login",logout:"Logout",search:"नाम, कैटेगरी, मॉडल, सीरियल या ID खोजें"
+},
+en:{
+dash:"🏠 Dashboard",add:"➕ Add Product",stock:"📦 Stock List",bills:"🧾 Sales / Purchase Bills",low:"⚠️ Low Stock",backup:"💾 Backup",restore:"📥 Restore",totalProducts:"Total Products",units:"Available Units",stockValue:"Total Stock Value",lowItems:"Low Stock Items",productForm:"➕ Add / Update Product",name:"Product Name *",category:"Category *",qty:"Quantity *",buy:"Purchase Price ₹ (Owner only)",sell:"Selling Price ₹",photo:"Product Photo",save:"💾 Save Product",clear:"Clear Form",formNote:"Owner can view purchase price and gain. Staff can manage stock and make customer sales bills.",stockTitle:"📦 Product Stock List",all:"Show All",excel:"⬇ Excel / CSV",print:"Print",backupNote:"Data is saved in this browser. Download backups regularly.",billTitle:"🧾 Bills",purchaseBill:"🔐 My Purchasing Bill (Owner Password)",salesBill:"Customer Sales Bill (No Password)",salesToday:"Recorded Sales",profit:"Sales Gain (Owner)",guest:"Guest",owner:"Owner",staff:"Staff",login:"Owner Login",logout:"Logout",search:"Search name, category, model, serial or ID"
+},
+mr:{
+dash:"🏠 डॅशबोर्ड",add:"➕ उत्पादन जोडा",stock:"📦 स्टॉक यादी",bills:"🧾 विक्री / खरेदी बिल",low:"⚠️ कमी स्टॉक",backup:"💾 बॅकअप",restore:"📥 बॅकअप पुनर्संचयित",totalProducts:"एकूण उत्पादने",units:"उपलब्ध नग",stockValue:"एकूण स्टॉक मूल्य",lowItems:"कमी स्टॉक उत्पादने",productForm:"➕ उत्पादन जोडा / अपडेट करा",name:"उत्पादनाचे नाव *",category:"प्रकार *",qty:"प्रमाण *",buy:"खरेदी किंमत ₹ (फक्त मालक)",sell:"विक्री किंमत ₹",photo:"उत्पादनाचा फोटो",save:"💾 सेव्ह करा",clear:"फॉर्म साफ करा",formNote:"मालक खरेदी किंमत व नफा पाहू शकतो. कर्मचारी स्टॉक हाताळून ग्राहक बिल तयार करू शकतात.",stockTitle:"📦 उत्पादन स्टॉक यादी",all:"सर्व दाखवा",excel:"⬇ Excel / CSV",print:"प्रिंट",backupNote:"डेटा या ब्राउझरमध्ये सेव्ह होतो. नियमित बॅकअप डाउनलोड करा.",billTitle:"🧾 बिले",purchaseBill:"🔐 माझे खरेदी बिल (Owner Password)",salesBill:"ग्राहक विक्री बिल (पासवर्डशिवाय)",salesToday:"नोंदवलेली विक्री",profit:"विक्री नफा (मालक)",guest:"Guest",owner:"मालक",staff:"कर्मचारी",login:"Owner Login",logout:"Logout",search:"नाव, प्रकार, मॉडेल, सीरियल किंवा ID शोधा"
+}};
+let lang=localStorage.getItem("pe_lang")||"hi";
+let products=JSON.parse(localStorage.getItem("pe_stock_v2")||"[]");
+let salesTotal=+(localStorage.getItem("pe_sales_v2")||0);
+let profitTotal=+(localStorage.getItem("pe_profit_v2")||0);
+let role="staff",editingId=null,lowFilter=false;
+const $=id=>document.getElementById(id);
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){localStorage.setItem("pe_stock_v2",JSON.stringify(products));localStorage.setItem("pe_sales_v2",salesTotal);localStorage.setItem("pe_profit_v2",profitTotal)}
+function setLang(l){lang=l;localStorage.setItem("pe_lang",l);document.querySelectorAll("[data-t]").forEach(e=>{let k=e.dataset.t;if(T[l][k])e.textContent=T[l][k]});$("search").placeholder=T[l].search;render()}
+function loginOwner(){let p=prompt("Owner Password:");if(p===null)return;if(p==="Owner@123"){role="owner";$("userStatus").textContent=T[lang].owner;$("loginBtn").classList.add("hidden");$("logoutBtn").classList.remove("hidden");$("pbuy").disabled=false;render();alert("Owner login successful")}else alert("Wrong password")}
+function logout(){role="staff";$("userStatus").textContent=T[lang].staff;$("loginBtn").classList.remove("hidden");$("logoutBtn").classList.add("hidden");$("pbuy").disabled=true;render()}
+function saveProduct(){
+let name=$("pname").value.trim(),cat=$("pcat").value.trim(),model=$("pmodel").value.trim(),serial=$("pserial").value.trim(),qty=+$("pqty").value,sell=+$("psell").value,buy=+$("pbuy").value;
+if(!name||!cat||$("pqty").value===""||$("psell").value===""||qty<0||sell<0||(role==="owner"&&$("pbuy").value!==""&&buy<0)){alert("Please enter valid product details");return}
+if(role!=="owner"&&editingId===null)buy=0;
+let f=$("photo").files[0];
+const done=photo=>{
+if(editingId){let p=products.find(x=>x.id===editingId);Object.assign(p,{name,cat,model,serial,qty,sell,...(role==="owner"?{buy}:{}),...(photo?{photo}:{})})}
+else products.push({id:Date.now(),name,cat,model,serial,qty,buy:role==="owner"?buy:0,sell,photo:photo||""});
+persist();clearForm();render();$("editMsg").textContent="Saved / Updated"};
+if(f){let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done("")
 }
-
-function setVideo(url){
-const video=document.getElementById("offerVideo");
-const status=document.getElementById("videoStatus");
-try{
-const parsed=new URL(url);
-if(!["https:","http:"].includes(parsed.protocol))throw new Error();
-video.src=parsed.href;
-status.textContent="वीडियो तैयार है। Play दबाकर देखें।";
-}catch(e){
-status.textContent="सही सार्वजनिक वीडियो लिंक उपलब्ध नहीं है।";
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;editingId=id;$("pname").value=p.name;$("pcat").value=p.cat;$("pmodel").value=p.model||"";$("pserial").value=p.serial||"";$("pqty").value=p.qty;$("pbuy").value=role==="owner"?p.buy:"";$("psell").value=p.sell;$("productForm").scrollIntoView({behavior:"smooth"})}
+function clearForm(){editingId=null;["pname","pcat","pmodel","pserial","pqty","pbuy","psell","photo"].forEach(x=>$(x).value="")}
+function adjust(id){let p=products.find(x=>x.id===id),d=Number(prompt("Stock add/subtract (+5 / -2):"));if(!Number.isInteger(d)||p.qty+d<0)return alert("Invalid quantity");p.qty+=d;persist();render()}
+function sell(id){let p=products.find(x=>x.id===id),n=Number(prompt("How many units sold? Available "+p.qty,"1"));if(!Number.isInteger(n)||n<=0)return;if(n>p.qty)return alert("Not enough stock");p.qty-=n;salesTotal+=n*p.sell;profitTotal+=n*(p.sell-(p.buy||0));persist();render();salesBill(p,n)}
+function removeProduct(id){if(role!=="owner")return alert("Only Owner can delete products");if(confirm("Delete product?")){products=products.filter(p=>p.id!==id);persist();render()}}
+function render(){
+let q=$("search").value.toLowerCase(),arr=products.filter(p=>(p.name+" "+p.cat+" "+p.model+" "+p.serial+" "+p.id).toLowerCase().includes(q)&&(!lowFilter||p.qty<=5));
+$("rows").innerHTML=arr.map(p=>`<tr><td>${p.photo?`<img class="thumb" src="${p.photo}" alt="product">`:"—"}</td><td>${p.id}</td><td>${safe(p.name)}</td><td>${safe(p.cat)}</td><td>${safe(p.model||"—")}</td><td>${safe(p.serial||"—")}</td><td>${p.qty}</td><td class="ownerCol">${role==="owner"?money(p.buy):"🔒 Hidden"}</td><td>${money(p.sell)}</td><td class="ownerCol">${role==="owner"?money(p.sell-p.buy):"🔒 Hidden"}</td><td><span class="status ${p.qty===0?"out":p.qty<=5?"low":"ok"}">${p.qty===0?"Out":p.qty<=5?"Low":"Available"}</span></td><td><div class="actions"><button onclick="editProduct(${p.id})">Edit</button><button class="gold" onclick="adjust(${p.id})">Stock +/-</button><button class="green" onclick="sell(${p.id})">Sell</button>${role==="owner"?`<button class="red" onclick="removeProduct(${p.id})">Delete</button>`:""}</div></td></tr>`).join("");
+$("count").textContent=products.length;$("pieces").textContent=products.reduce((a,p)=>a+p.qty,0);
+let v=products.reduce((a,p)=>a+p.qty*(p.buy||0),0);
+$("stockValue").textContent=$("stockValue2").textContent=role==="owner"?money(v):"🔒 Owner only";
+$("lowCount").textContent=products.filter(p=>p.qty<=5).length;
+$("sales").textContent=money(salesTotal);$("profit").textContent=role==="owner"?money(profitTotal):"🔒 Owner only";
+$("pbuy").disabled=role!=="owner";
+document.querySelectorAll(".ownerCol").forEach(e=>e.style.display=role==="owner"?"":"none")
 }
+function salesBill(p=null,n=1){
+let list=p?[{...p,qty:n}]:products.filter(x=>x.qty>0).map(x=>({...x,qty:1}));
+let no="SAL-"+Date.now().toString().slice(-8);
+$("billOutput").innerHTML=`<div class="billhead"><h2>Pramod Electronics</h2><h3>Customer Sales Bill</h3><p>Bill No: ${no} | Date: ${new Date().toLocaleDateString()}</p></div><table><tr><th>Product</th><th>Model</th><th>Serial</th><th>Qty</th><th>Sale Price</th><th>Total</th></tr>${list.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.model||"—")}</td><td>${safe(x.serial||"—")}</td><td>${x.qty}</td><td>${money(x.sell)}</td><td>${money(x.qty*x.sell)}</td></tr>`).join("")}</table><div class="billtotal">Total: ${money(list.reduce((a,x)=>a+x.qty*x.sell,0))}</div><p>Thank you for shopping!</p><button onclick="window.print()">Print / Save PDF</button>`;
+$("billPanel").scrollIntoView({behavior:"smooth"})
 }
-
-function saveOffer(){
-const url=document.getElementById("videoURL").value.trim();
-if(!url){alert("पहले ऑनलाइन वीडियो URL डालें।");return;}
-try{
-const parsed=new URL(url);
-if(!["https:","http:"].includes(parsed.protocol))throw new Error();
-localStorage.setItem("pe_gift_video_url",parsed.href);
-alert("वीडियो लिंक इस ब्राउज़र में सेव हो गया।");
-}catch(e){alert("सही वीडियो URL डालें।");}
+function purchasingBill(){
+if(role!=="owner"){let p=prompt("Owner Password to view Purchasing Bill:");if(p!=="Owner@123")return alert("Access denied");role="owner";$("userStatus").textContent=T[lang].owner;render()}
+let no="PUR-"+Date.now().toString().slice(-8);
+$("billOutput").innerHTML=`<div class="billhead"><h2>Pramod Electronics</h2><h3>Private Purchasing Bill</h3><p>Bill No: ${no} | Date: ${new Date().toLocaleDateString()}</p><p>OWNER CONFIDENTIAL</p></div><table><tr><th>Product</th><th>Model</th><th>Serial</th><th>Qty</th><th>Purchase Price</th><th>Total Cost</th><th>Gain/Unit</th></tr>${products.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.model||"—")}</td><td>${safe(p.serial||"—")}</td><td>${p.qty}</td><td>${money(p.buy)}</td><td>${money(p.qty*p.buy)}</td><td>${money(p.sell-p.buy)}</td></tr>`).join("")}</table><div class="billtotal">Total Purchasing Value: ${money(products.reduce((a,p)=>a+p.qty*p.buy,0))}</div><button onclick="window.print()">Print Owner Bill</button>`
 }
-
-document.getElementById("videoFile").addEventListener("change",function(){
-const file=this.files[0];
-if(!file)return;
-if(previewObjectURL)URL.revokeObjectURL(previewObjectURL);
-previewObjectURL=URL.createObjectURL(file);
-const preview=document.getElementById("previewVideo");
-preview.src=previewObjectURL;
-preview.classList.remove("hidden");
-preview.play().catch(()=>{});
-});
-
-function makeQR(url,target){
-target.innerHTML="";
-if(!window.QRCode){
-target.textContent="QR Library लोड नहीं हुई। इंटरनेट चालू करके Reload करें।";
-return;
+function lowOnly(){lowFilter=true;render();$("stockTable").scrollIntoView({behavior:"smooth"})}
+function showAll(){lowFilter=false;$("search").value="";render()}
+function scrollToId(id,b){$(id).scrollIntoView({behavior:"smooth"});document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
+function exportCSV(){
+let rows=[["ID","Name","Category","Model","Serial","Qty","Purchase","Sale","Stock Value"],...products.map(p=>[p.id,p.name,p.cat,p.model,p.serial,p.qty,role==="owner"?p.buy:"Hidden",p.sell,role==="owner"?p.qty*p.buy:"Hidden"])];
+let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n"),b=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Pramod_Electronics_Stock.csv";a.click();URL.revokeObjectURL(a.href)
 }
-new QRCode(target,{text:url,width:240,height:240,correctLevel:QRCode.CorrectLevel.H});
+function backup(){
+if(role!=="owner"&&!confirm("Backup may contain private purchase data. Continue?"))return;
+let b=new Blob([JSON.stringify({products,salesTotal,profitTotal},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Pramod_Stock_Backup.json";a.click();URL.revokeObjectURL(a.href)
 }
-
-function generateQR(){
-const url=document.getElementById("videoURL").value.trim();
-if(!url){alert("पहले ऑनलाइन वीडियो URL डालें।");return;}
-try{
-const parsed=new URL(url);
-if(!["https:","http:"].includes(parsed.protocol))throw new Error();
-const customerURL=BASE_URL+"?video="+encodeURIComponent(parsed.href);
-makeQR(customerURL,document.getElementById("qr"));
-}catch(e){alert("सही ऑनलाइन वीडियो URL डालें।");}
+function restore(){$("restoreFile").click()}
+$("restoreFile").onchange=e=>{
+let f=e.target.files[0];if(!f)return;
+let r=new FileReader();r.onload=()=>{
+try{let d=JSON.parse(r.result);if(!Array.isArray(d.products))throw 0;products=d.products;salesTotal=+d.salesTotal||0;profitTotal=+d.profitTotal||0;persist();render();alert("Backup restored")}
+catch{alert("Invalid backup file")}};
+r.readAsText(f)
 }
-
-function generateQRFromField(){
-const url=document.getElementById("qrVideoURL").value.trim();
-if(!url){alert("वीडियो URL डालें।");return;}
-try{
-const parsed=new URL(url);
-if(!["https:","http:"].includes(parsed.protocol))throw new Error();
-const customerURL=BASE_URL+"?video="+encodeURIComponent(parsed.href);
-makeQR(customerURL,document.getElementById("qr2"));
-}catch(e){alert("सही वीडियो URL डालें।");}
-}
-
-function downloadQR(){
-const box=document.getElementById("qr");
-const img=box.querySelector("img");
-const canvas=box.querySelector("canvas");
-let url=img?img.src:(canvas?canvas.toDataURL("image/png"):"");
-if(!url){alert("पहले QR Generate करें।");return;}
-const a=document.createElement("a");
-a.href=url;a.download="Pramod-Electronics-Gift-QR.png";a.click();
-}
-
-function makeTemporaryCode(){
-const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-let code="PE-";
-for(let i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
-return code;
-}
-
-let giftCreated=false;
-function showGift(){
-if(giftCreated)return;
-giftCreated=true;
-document.getElementById("videoPage").classList.add("hidden");
-document.getElementById("giftPage").classList.remove("hidden");
-currentCode=makeTemporaryCode();
-document.getElementById("giftCode").textContent=currentCode;
-window.scrollTo(0,0);
-}
-
-function copyCode(){
-if(!currentCode)return;
-if(navigator.clipboard&&window.isSecureContext){
-navigator.clipboard.writeText(currentCode)
-.then(()=>alert("Gift Code कॉपी हो गया!"))
-.catch(()=>prompt("अपना Gift Code कॉपी करें",currentCode));
-}else prompt("अपना Gift Code कॉपी करें",currentCode);
-}
-
-const params=new URLSearchParams(location.search);
-const scannedVideo=params.get("video");
-if(scannedVideo){
-setVideo(scannedVideo);
-}else{
-const saved=localStorage.getItem("pe_gift_video_url");
-if(saved)setVideo(saved);
-}
-
-document.getElementById("offerVideo").addEventListener("ended",showGift);
+setLang(lang);logout();render();
 </script>
 </body>
 </html>
